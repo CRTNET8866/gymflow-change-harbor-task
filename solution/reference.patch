@@ -1,0 +1,326 @@
+diff --git a/lib/src/month_group.dart b/lib/src/month_group.dart
+new file mode 100644
+index 0000000..0800ca8
+--- /dev/null
++++ b/lib/src/month_group.dart
+@@ -0,0 +1,51 @@
++import 'models/check_in.dart';
++
++/// The check-in records of one calendar month.
++class MonthGroup {
++  const MonthGroup({
++    required this.year,
++    required this.month,
++    required this.items,
++  });
++
++  final int year;
++  final int month;
++  final List<CheckIn> items;
++
++  /// `yyyy-MM`, e.g. `2026-12`.
++  String get label => '$year-${month.toString().padLeft(2, '0')}';
++
++  int get count => items.length;
++
++  /// Groups [items] by calendar month.
++  ///
++  /// Months come newest first. Inside a month the records are ordered from the
++  /// newest date to the oldest, and records that share a date keep the order
++  /// in which they were given. Months without records are omitted.
++  static List<MonthGroup> group(Iterable<CheckIn> items) {
++    final buckets = <int, List<CheckIn>>{};
++    for (final item in items) {
++      final key = item.date.year * 12 + (item.date.month - 1);
++      buckets.putIfAbsent(key, () => <CheckIn>[]).add(item);
++    }
++    final keys = buckets.keys.toList()..sort((a, b) => b.compareTo(a));
++    return [
++      for (final key in keys)
++        MonthGroup(
++          year: key ~/ 12,
++          month: key % 12 + 1,
++          items: List<CheckIn>.unmodifiable(_newestFirst(buckets[key]!)),
++        ),
++    ];
++  }
++
++  /// A stable newest-first sort: equal dates keep their input order.
++  static List<CheckIn> _newestFirst(List<CheckIn> items) {
++    final order = [for (var i = 0; i < items.length; i++) i];
++    order.sort((a, b) {
++      final byDate = items[b].date.compareTo(items[a].date);
++      return byDate != 0 ? byDate : a.compareTo(b);
++    });
++    return [for (final i in order) items[i]];
++  }
++}
+diff --git a/lib/src/state/app_state.dart b/lib/src/state/app_state.dart
+index 4784450..f490f5d 100644
+--- a/lib/src/state/app_state.dart
++++ b/lib/src/state/app_state.dart
+@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
+ 
+ import '../data/check_in_repository.dart';
+ import '../models/check_in.dart';
++import '../services/attendance_stats.dart';
++import '../tag_catalog.dart';
+ 
+ /// Application state shared by the screens.
+ class AppState extends ChangeNotifier {
+@@ -9,8 +11,27 @@ class AppState extends ChangeNotifier {
+ 
+   final CheckInRepository _repository;
+ 
++  String _filterTag = kAllTag;
++
++  /// The tag both history views filter by; [kAllTag] shows every record.
++  String get filterTag => _filterTag;
++
++  /// Changes the tag filter shared by the History and Monthly tabs.
++  void setFilterTag(String tag) {
++    if (_filterTag == tag) {
++      return;
++    }
++    _filterTag = tag;
++    notifyListeners();
++  }
++
++  /// All records in their stored order.
+   List<CheckIn> get checkIns => _repository.all();
+ 
++  /// The records that match [filterTag], in their stored order.
++  List<CheckIn> get visibleCheckIns =>
++      AttendanceStats(checkIns).filter(tag: _filterTag == kAllTag ? null : _filterTag);
++
+   int get count => checkIns.length;
+ 
+   /// Whether [undoLastCheckIn] would remove a record.
+diff --git a/lib/src/tag_catalog.dart b/lib/src/tag_catalog.dart
+new file mode 100644
+index 0000000..5dfff77
+--- /dev/null
++++ b/lib/src/tag_catalog.dart
+@@ -0,0 +1,5 @@
++/// The tags a fresh store starts with.
++const List<String> kDefaultTags = ['cardio', 'strength', 'mobility'];
++
++/// The filter value that shows every record.
++const String kAllTag = 'all';
+diff --git a/lib/src/ui/home_screen.dart b/lib/src/ui/home_screen.dart
+index c25f904..773d05a 100644
+--- a/lib/src/ui/home_screen.dart
++++ b/lib/src/ui/home_screen.dart
+@@ -1,9 +1,11 @@
+-﻿import 'package:flutter/material.dart';
++import 'package:flutter/material.dart';
+ 
+ import '../models/check_in.dart';
++import '../month_group.dart';
+ import '../state/app_state.dart';
++import '../tag_catalog.dart';
+ 
+-/// Two-tab shell: check-in form and history list.
++/// Three-tab shell: check-in form, flat history and month-grouped history.
+ class HomeScreen extends StatefulWidget {
+   const HomeScreen({super.key, required this.state});
+ 
+@@ -25,13 +27,16 @@ class _HomeScreenState extends State<HomeScreen> {
+           appBar: AppBar(title: const Text('GymFlow')),
+           body: _tab == 0
+               ? _CheckInTab(state: widget.state)
+-              : _HistoryTab(checkIns: widget.state.checkIns),
++              : _tab == 1
++                  ? _HistoryTab(state: widget.state)
++                  : _MonthlyTab(state: widget.state),
+           bottomNavigationBar: NavigationBar(
+             selectedIndex: _tab,
+             onDestinationSelected: (index) => setState(() => _tab = index),
+             destinations: const [
+               NavigationDestination(icon: Icon(Icons.add_circle_outline), label: 'Check in'),
+               NavigationDestination(icon: Icon(Icons.list_alt), label: 'History'),
++              NavigationDestination(icon: Icon(Icons.calendar_month), label: 'Monthly'),
+             ],
+           ),
+         );
+@@ -51,7 +56,7 @@ class _CheckInTab extends StatefulWidget {
+ 
+ class _CheckInTabState extends State<_CheckInTab> {
+   final _classController = TextEditingController();
+-  String _tag = 'cardio';
++  String _tag = kDefaultTags.first;
+ 
+   @override
+   void dispose() {
+@@ -90,7 +95,7 @@ class _CheckInTabState extends State<_CheckInTab> {
+           Wrap(
+             spacing: 8,
+             children: [
+-              for (final tag in const ['cardio', 'strength', 'mobility'])
++              for (final tag in kDefaultTags)
+                 ChoiceChip(
+                   label: Text(tag),
+                   selected: _tag == tag,
+@@ -115,40 +120,48 @@ class _CheckInTabState extends State<_CheckInTab> {
+   }
+ }
+ 
+-class _HistoryTab extends StatefulWidget {
+-  const _HistoryTab({required this.checkIns});
++/// The shared tag chips plus the "Showing X of Y" summary.
++class _FilterBar extends StatelessWidget {
++  const _FilterBar({required this.state});
+ 
+-  final List<CheckIn> checkIns;
++  final AppState state;
+ 
+   @override
+-  State<_HistoryTab> createState() => _HistoryTabState();
++  Widget build(BuildContext context) {
++    final all = state.checkIns;
++    final visible = state.visibleCheckIns;
++    return Padding(
++      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
++      child: Wrap(
++        spacing: 8,
++        runSpacing: 4,
++        crossAxisAlignment: WrapCrossAlignment.center,
++        children: [
++          for (final tag in [kAllTag, ...kDefaultTags])
++            ChoiceChip(
++              label: Text(tag),
++              selected: state.filterTag == tag,
++              onSelected: (_) => state.setFilterTag(tag),
++            ),
++          Text('Showing ${visible.length} of ${all.length}'),
++        ],
++      ),
++    );
++  }
+ }
+ 
+-class _HistoryTabState extends State<_HistoryTab> {
+-  static const _tags = ['all', 'cardio', 'strength', 'mobility'];
+-  String _selectedTag = 'all';
++/// Flat history: one row per visible record.
++class _HistoryTab extends StatelessWidget {
++  const _HistoryTab({required this.state});
++
++  final AppState state;
+ 
+   @override
+   Widget build(BuildContext context) {
+-    final visible = _selectedTag == 'all'
+-        ? widget.checkIns
+-        : widget.checkIns.where((item) => item.tag == _selectedTag).toList();
++    final visible = state.visibleCheckIns;
+     return Column(
+       children: [
+-        Padding(
+-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+-          child: Wrap(
+-            spacing: 8,
+-            children: [
+-              for (final tag in _tags)
+-                ChoiceChip(
+-                  label: Text(tag),
+-                  selected: _selectedTag == tag,
+-                  onSelected: (_) => setState(() => _selectedTag = tag),
+-                ),
+-            ],
+-          ),
+-        ),
++        _FilterBar(state: state),
+         Expanded(
+           child: visible.isEmpty
+               ? const Center(child: Text('No check-ins yet'))
+@@ -158,8 +171,88 @@ class _HistoryTabState extends State<_HistoryTab> {
+                   itemBuilder: (context, index) {
+                     final item = visible[index];
+                     return ListTile(
++                      dense: true,
++                      visualDensity: VisualDensity.compact,
++                      title: Text(item.className),
++                      subtitle: Text(
++                        '${item.tag} · ${item.date.year}-${item.date.month.toString().padLeft(2, '0')}-${item.date.day.toString().padLeft(2, '0')}',
++                      ),
++                    );
++                  },
++                ),
++        ),
++      ],
++    );
++  }
++}
++
++/// One entry of the month-grouped list: a month header or a record row.
++class _MonthEntry {
++  const _MonthEntry.header(this.group) : item = null;
++
++  const _MonthEntry.row(this.item) : group = null;
++
++  final MonthGroup? group;
++  final CheckIn? item;
++}
++
++/// Month-grouped history: a header per month with its count, then its records.
++class _MonthlyTab extends StatelessWidget {
++  const _MonthlyTab({required this.state});
++
++  final AppState state;
++
++  List<_MonthEntry> _entries(List<CheckIn> visible) {
++    final entries = <_MonthEntry>[];
++    for (final group in MonthGroup.group(visible)) {
++      entries.add(_MonthEntry.header(group));
++      for (final item in group.items) {
++        entries.add(_MonthEntry.row(item));
++      }
++    }
++    return entries;
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final visible = state.visibleCheckIns;
++    final entries = _entries(visible);
++    return Column(
++      children: [
++        _FilterBar(state: state),
++        Expanded(
++          child: entries.isEmpty
++              ? const Center(child: Text('No check-ins yet'))
++              : ListView.builder(
++                  itemCount: entries.length,
++                  itemBuilder: (context, index) {
++                    final entry = entries[index];
++                    final group = entry.group;
++                    if (group != null) {
++                      return Padding(
++                        padding: const EdgeInsets.fromLTRB(16, 10, 16, 2),
++                        child: Row(
++                          children: [
++                            Text(
++                              group.label,
++                              style: const TextStyle(fontWeight: FontWeight.bold),
++                            ),
++                            const Spacer(),
++                            Text(
++                              '${group.count} ${group.count == 1 ? 'check-in' : 'check-ins'}',
++                            ),
++                          ],
++                        ),
++                      );
++                    }
++                    final item = entry.item!;
++                    return ListTile(
++                      dense: true,
++                      visualDensity: VisualDensity.compact,
+                       title: Text(item.className),
+-                      subtitle: Text('${item.tag} · ${item.date.year}-${item.date.month.toString().padLeft(2, '0')}-${item.date.day.toString().padLeft(2, '0')}'),
++                      subtitle: Text(
++                        '${item.tag} · ${item.date.year}-${item.date.month.toString().padLeft(2, '0')}-${item.date.day.toString().padLeft(2, '0')}',
++                      ),
+                     );
+                   },
+                 ),

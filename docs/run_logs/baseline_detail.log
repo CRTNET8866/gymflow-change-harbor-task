@@ -1,0 +1,387 @@
+== flutter analyze ==
+Flutter assets will be downloaded from https://storage.googleapis.com. Make sure you trust this source!
+Analyzing app...                                                
+
+  error - Target of URI doesn't exist: 'package:gymflow/src/tag_catalog.dart' - test\_verify\change_filter_state_test.dart:5:8 - uri_does_not_exist
+  error - The getter 'filterTag' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:14:20 - undefined_getter
+  error - Undefined name 'kAllTag' - test\_verify\change_filter_state_test.dart:14:31 - undefined_identifier
+  error - The getter 'visibleCheckIns' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:15:20 - undefined_getter
+  error - The method 'setFilterTag' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:24:13 - undefined_method
+  error - The getter 'filterTag' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:25:20 - undefined_getter
+  error - The getter 'visibleCheckIns' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:26:20 - undefined_getter
+  error - The method 'setFilterTag' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:36:13 - undefined_method
+  error - The method 'setFilterTag' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:38:13 - undefined_method
+  error - The method 'setFilterTag' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:40:13 - undefined_method
+  error - Undefined name 'kAllTag' - test\_verify\change_filter_state_test.dart:40:26 - undefined_identifier
+  error - The getter 'visibleCheckIns' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:42:20 - undefined_getter
+  error - The method 'setFilterTag' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:49:13 - undefined_method
+  error - The getter 'visibleCheckIns' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:50:20 - undefined_getter
+  error - The method 'setFilterTag' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:51:13 - undefined_method
+  error - The getter 'visibleCheckIns' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:52:20 - undefined_getter
+  error - The method 'setFilterTag' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:59:13 - undefined_method
+  error - The getter 'visibleCheckIns' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:60:20 - undefined_getter
+  error - The getter 'visibleCheckIns' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:62:20 - undefined_getter
+  error - The method 'setFilterTag' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:72:13 - undefined_method
+  error - The getter 'visibleCheckIns' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:73:20 - undefined_getter
+  error - The getter 'visibleCheckIns' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:75:20 - undefined_getter
+  error - The getter 'visibleCheckIns' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:76:20 - undefined_getter
+  error - The method 'setFilterTag' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:83:13 - undefined_method
+  error - The getter 'visibleCheckIns' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:85:20 - undefined_getter
+  error - The getter 'visibleCheckIns' isn't defined for the type 'AppState' - test\_verify\change_filter_state_test.dart:86:20 - undefined_getter
+  error - Target of URI doesn't exist: 'package:gymflow/src/month_group.dart' - test\_verify\change_month_group_test.dart:3:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: 'package:gymflow/src/tag_catalog.dart' - test\_verify\change_month_group_test.dart:4:8 - uri_does_not_exist
+  error - Undefined name 'MonthGroup' - test\_verify\change_month_group_test.dart:12:22 - undefined_identifier
+  error - Undefined name 'MonthGroup' - test\_verify\change_month_group_test.dart:25:22 - undefined_identifier
+  error - Undefined name 'MonthGroup' - test\_verify\change_month_group_test.dart:34:22 - undefined_identifier
+  error - Undefined name 'MonthGroup' - test\_verify\change_month_group_test.dart:42:22 - undefined_identifier
+  error - Undefined name 'MonthGroup' - test\_verify\change_month_group_test.dart:51:22 - undefined_identifier
+  error - Undefined name 'MonthGroup' - test\_verify\change_month_group_test.dart:66:22 - undefined_identifier
+  error - Undefined name 'MonthGroup' - test\_verify\change_month_group_test.dart:71:22 - undefined_identifier
+  error - Undefined name 'MonthGroup' - test\_verify\change_month_group_test.dart:79:14 - undefined_identifier
+  error - Undefined name 'MonthGroup' - test\_verify\change_month_group_test.dart:83:22 - undefined_identifier
+  error - Undefined name 'MonthGroup' - test\_verify\change_month_group_test.dart:91:22 - undefined_identifier
+  error - Undefined name 'kDefaultTags' - test\_verify\change_month_group_test.dart:100:14 - undefined_identifier
+  error - Undefined name 'kAllTag' - test\_verify\change_month_group_test.dart:101:14 - undefined_identifier
+
+40 issues found. (ran in 2.0s)
+== flutter test ==
+Flutter assets will be downloaded from https://storage.googleapis.com. Make sure you trust this source!
+00:00 +0: loading C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/filter_test.dart
+00:00 +0: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/filter_test.dart: filter no arguments returns everything in order
+00:00 +1: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/filter_test.dart: filter tag alone is exact and case-sensitive
+00:00 +2: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/filter_test.dart: filter from only
+00:00 +3: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/filter_test.dart: filter to only
+00:00 +4: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/filter_test.dart: filter from and to are inclusive and ignore time of day
+00:00 +5: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/filter_test.dart: filter tag plus range
+00:00 +6: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/filter_test.dart: filter empty list gives empty result
+00:00 +7: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +8: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +9: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +10: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +11: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +12: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +13: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +14: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +15: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +16: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +17: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +18: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +19: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+test/_verify/change_filter_state_test.dart:5:8: Error: Error when reading 'lib/src/tag_catalog.dart': 系统找不到指定的文件。
+
+import 'package:gymflow/src/tag_catalog.dart';
+       ^
+00:00 +20: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+test/_verify/change_filter_state_test.dart:14:31: Error: Undefined name 'kAllTag'.
+      expect(state.filterTag, kAllTag);
+                              ^^^^^^^
+test/_verify/change_filter_state_test.dart:40:26: Error: Undefined name 'kAllTag'.
+      state.setFilterTag(kAllTag);
+                         ^^^^^^^
+test/_verify/change_filter_state_test.dart:14:20: Error: The getter 'filterTag' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'filterTag'.
+      expect(state.filterTag, kAllTag);
+                   ^^^^^^^^^
+test/_verify/change_filter_state_test.dart:15:20: Error: The getter 'visibleCheckIns' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'visibleCheckIns'.
+      expect(state.visibleCheckIns.length, state.checkIns.length);
+                   ^^^^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:24:13: Error: The method 'setFilterTag' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'setFilterTag'.
+      state.setFilterTag('cardio');
+            ^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:25:20: Error: The getter 'filterTag' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'filterTag'.
+      expect(state.filterTag, 'cardio');
+                   ^^^^^^^^^
+test/_verify/change_filter_state_test.dart:26:20: Error: The getter 'visibleCheckIns' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'visibleCheckIns'.
+      expect(state.visibleCheckIns.map((e) => e.id), ['a', 'c']);
+                   ^^^^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:36:13: Error: The method 'setFilterTag' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'setFilterTag'.
+      state.setFilterTag('cardio');
+            ^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:38:13: Error: The method 'setFilterTag' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'setFilterTag'.
+      state.setFilterTag('cardio');
+            ^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:40:13: Error: The method 'setFilterTag' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'setFilterTag'.
+      state.setFilterTag(kAllTag);
+            ^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:42:20: Error: The getter 'visibleCheckIns' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'visibleCheckIns'.
+      expect(state.visibleCheckIns.length, 1);
+                   ^^^^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:49:13: Error: The method 'setFilterTag' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'setFilterTag'.
+      state.setFilterTag('Cardio');
+            ^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:50:20: Error: The getter 'visibleCheckIns' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'visibleCheckIns'.
+      expect(state.visibleCheckIns, isEmpty);
+                   ^^^^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:51:13: Error: The method 'setFilterTag' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'setFilterTag'.
+      state.setFilterTag('card');
+            ^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:52:20: Error: The getter 'visibleCheckIns' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'visibleCheckIns'.
+      expect(state.visibleCheckIns, isEmpty);
+                   ^^^^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:59:13: Error: The method 'setFilterTag' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'setFilterTag'.
+      state.setFilterTag('strength');
+            ^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:60:20: Error: The getter 'visibleCheckIns' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'visibleCheckIns'.
+      expect(state.visibleCheckIns, isEmpty);
+                   ^^^^^^^^^^^^^^^
+00:00 +21: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+test/_verify/change_filter_state_test.dart:62:20: Error: The getter 'visibleCheckIns' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'visibleCheckIns'.
+      expect(state.visibleCheckIns.length, 1);
+                   ^^^^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:72:13: Error: The method 'setFilterTag' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'setFilterTag'.
+      state.setFilterTag('cardio');
+            ^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:73:20: Error: The getter 'visibleCheckIns' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'visibleCheckIns'.
+      expect(state.visibleCheckIns.length, 2);
+                   ^^^^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:75:20: Error: The getter 'visibleCheckIns' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'visibleCheckIns'.
+      expect(state.visibleCheckIns.length, 1);
+                   ^^^^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:76:20: Error: The getter 'visibleCheckIns' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'visibleCheckIns'.
+      expect(state.visibleCheckIns.single.id, 'a');
+                   ^^^^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:83:13: Error: The method 'setFilterTag' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'setFilterTag'.
+      state.setFilterTag('mobility');
+            ^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:85:20: Error: The getter 'visibleCheckIns' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'visibleCheckIns'.
+      expect(state.visibleCheckIns.map((e) => e.tag).toSet(), {'mobility'});
+                   ^^^^^^^^^^^^^^^
+test/_verify/change_filter_state_test.dart:86:20: Error: The getter 'visibleCheckIns' isn't defined for the class 'AppState'.
+ - 'AppState' is from 'package:gymflow/src/state/app_state.dart' ('lib/src/state/app_state.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'visibleCheckIns'.
+      expect(state.visibleCheckIns.length, 2);
+                   ^^^^^^^^^^^^^^^
+00:00 +22: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +23: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +24: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +24 -1: loading C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_filter_state_test.dart [E]
+  Failed to load "C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_filter_state_test.dart": Compilation failed for testPath=C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_filter_state_test.dart
+00:00 +25 -1: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +26 -1: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +27 -1: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +28 -1: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:01 +29 -1: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/widget_test.dart: History tab filters by exact tag via chips
+00:01 +30 -1: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/widget_test.dart: History tab filters by exact tag via chips
+00:02 +31 -1: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/widget_test.dart: Undo button removes the last logged check-in and disables
+test/_verify/change_month_group_test.dart:3:8: Error: Error when reading 'lib/src/month_group.dart': 系统找不到指定的文件。
+
+import 'package:gymflow/src/month_group.dart';
+       ^
+test/_verify/change_month_group_test.dart:4:8: Error: Error when reading 'lib/src/tag_catalog.dart': 系统找不到指定的文件。
+
+import 'package:gymflow/src/tag_catalog.dart';
+       ^
+test/_verify/change_month_group_test.dart:12:22: Error: Undefined name 'MonthGroup'.
+      final groups = MonthGroup.group([
+                     ^^^^^^^^^^
+test/_verify/change_month_group_test.dart:25:22: Error: Undefined name 'MonthGroup'.
+      final groups = MonthGroup.group([
+                     ^^^^^^^^^^
+test/_verify/change_month_group_test.dart:34:22: Error: Undefined name 'MonthGroup'.
+      final groups = MonthGroup.group([
+                     ^^^^^^^^^^
+test/_verify/change_month_group_test.dart:42:22: Error: Undefined name 'MonthGroup'.
+      final groups = MonthGroup.group([
+                     ^^^^^^^^^^
+test/_verify/change_month_group_test.dart:51:22: Error: Undefined name 'MonthGroup'.
+      final groups = MonthGroup.group([
+                     ^^^^^^^^^^
+test/_verify/change_month_group_test.dart:66:22: Error: Undefined name 'MonthGroup'.
+      final groups = MonthGroup.group(sameDay);
+                     ^^^^^^^^^^
+test/_verify/change_month_group_test.dart:71:22: Error: Undefined name 'MonthGroup'.
+      final groups = MonthGroup.group([
+                     ^^^^^^^^^^
+test/_verify/change_month_group_test.dart:79:14: Error: Undefined name 'MonthGroup'.
+      expect(MonthGroup.group(const []), isEmpty);
+             ^^^^^^^^^^
+test/_verify/change_month_group_test.dart:83:22: Error: Undefined name 'MonthGroup'.
+      final groups = MonthGroup.group([_c('a', 2026, 12, 1)]);
+                     ^^^^^^^^^^
+test/_verify/change_month_group_test.dart:91:22: Error: Undefined name 'MonthGroup'.
+      final groups = MonthGroup.group(items);
+                     ^^^^^^^^^^
+test/_verify/change_month_group_test.dart:100:14: Error: Undefined name 'kDefaultTags'.
+      expect(kDefaultTags, ['cardio', 'strength', 'mobility']);
+             ^^^^^^^^^^^^
+test/_verify/change_month_group_test.dart:101:14: Error: Undefined name 'kAllTag'.
+      expect(kAllTag, 'all');
+             ^^^^^^^
+00:02 +31 -2: loading C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_month_group_test.dart [E]
+  Failed to load "C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_month_group_test.dart": Compilation failed for testPath=C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_month_group_test.dart
+00:02 +32 -2: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/widget_test.dart: Logging and undo work with a non-empty seeded store
+00:03 +33 -2: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart: Monthly tab adds a third tab labelled Monthly
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Monthly": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart:17:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1027:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart line 17
+The test description was:
+  adds a third tab labelled Monthly
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +33 -3: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart: Monthly tab adds a third tab labelled Monthly [E]
+  Test failed. See exception logs above.
+  The test description was: adds a third tab labelled Monthly
+  
+00:04 +33 -3: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart: Monthly tab shows a header per month with its count and the month records
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+The finder "Found 0 widgets with text "Monthly": []" (used in a call to "tap()") could not find any
+matching widgets.
+
+When the exception was thrown, this was the stack:
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:1895:7)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1795:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1043:18)
+#3      main.<anonymous closure>.<anonymous closure> (file:///C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart:30:20)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1027:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  shows a header per month with its count and the month records
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +33 -4: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart: Monthly tab shows a header per month with its count and the month records [E]
+  Test failed. See exception logs above.
+  The test description was: shows a header per month with its count and the month records
+  
+00:04 +33 -4: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart: Monthly tab months are listed newest first
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+The finder "Found 0 widgets with text "Monthly": []" (used in a call to "tap()") could not find any
+matching widgets.
+
+When the exception was thrown, this was the stack:
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:1895:7)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1795:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1043:18)
+#3      main.<anonymous closure>.<anonymous closure> (file:///C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart:48:20)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1027:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  months are listed newest first
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +33 -5: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart: Monthly tab months are listed newest first [E]
+  Test failed. See exception logs above.
+  The test description was: months are listed newest first
+  
+00:04 +33 -5: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart: Monthly tab the filter chips are shared with the flat History tab
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Showing 1 of 3": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart:68:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1027:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart line 68
+The test description was:
+  the filter chips are shared with the flat History tab
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +33 -6: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart: Monthly tab the filter chips are shared with the flat History tab [E]
+  Test failed. See exception logs above.
+  The test description was: the filter chips are shared with the flat History tab
+  
+00:05 +33 -6: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart: Monthly tab an empty store shows the empty message on both tabs
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+The finder "Found 0 widgets with text "Monthly": []" (used in a call to "tap()") could not find any
+matching widgets.
+
+When the exception was thrown, this was the stack:
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:1895:7)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1795:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1043:18)
+#3      main.<anonymous closure>.<anonymous closure> (file:///C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart:93:20)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1027:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  an empty store shows the empty message on both tabs
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +33 -7: C:/Users/w/AppData/Local/Temp/chg_sim_base/app/test/_verify/change_widget_test.dart: Monthly tab an empty store shows the empty message on both tabs [E]
+  Test failed. See exception logs above.
+  The test description was: an empty store shows the empty message on both tabs
+  
+00:05 +33 -7: Some tests failed.
+analyze_rc=1 test_rc=1 fails=7 baseline_ok=1

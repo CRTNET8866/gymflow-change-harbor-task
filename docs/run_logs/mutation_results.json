@@ -1,0 +1,86 @@
+[
+ [
+  "reference change (expected PASS)",
+  true,
+  0,
+  0,
+  0
+ ],
+ [
+  "initial workspace, change not done (expected FAIL)",
+  false,
+  1,
+  1,
+  7
+ ],
+ [
+  "months ordered oldest first (expected FAIL)",
+  false,
+  0,
+  1,
+  4
+ ],
+ [
+  "months not sorted at all (expected FAIL)",
+  false,
+  0,
+  1,
+  3
+ ],
+ [
+  "records inside a month left in stored order (expected FAIL)",
+  false,
+  1,
+  1,
+  2
+ ],
+ [
+  "ties inside a month lose the input order (expected FAIL)",
+  false,
+  0,
+  1,
+  1
+ ],
+ [
+  "group items are mutable (expected FAIL)",
+  false,
+  0,
+  1,
+  1
+ ],
+ [
+  "filter not shared: setFilterTag only remembers the tag, does not filter (expected FAIL)",
+  false,
+  1,
+  1,
+  5
+ ],
+ [
+  "unknown tag treated as the all tag (expected FAIL)",
+  false,
+  0,
+  1,
+  1
+ ],
+ [
+  "setFilterTag notifies even when the tag did not change (expected FAIL)",
+  false,
+  0,
+  1,
+  1
+ ],
+ [
+  "no filter bar in the Monthly tab (filter not shown shared) (expected FAIL)",
+  false,
+  0,
+  1,
+  3
+ ],
+ [
+  "Monthly tab missing (expected FAIL)",
+  false,
+  0,
+  1,
+  5
+ ]
+]
